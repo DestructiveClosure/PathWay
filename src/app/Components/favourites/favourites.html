@@ -23,6 +23,7 @@
                 (favouriteToggled)="toggleFavourite(path._id)">
             </app-path-card>
              <button
+                aria-label="Remove Saved"
                 type="button"
                 class="fav-btn saved"
                 (click)="toggleFavourite(path._id)"
@@ -32,7 +33,9 @@
             </button>
         } @empty {
             <p>No favourites yet</p>
-            <button class="btn-error" routerLink="/paths">Go back</button>
+            <button 
+            aria-label="Go back"
+            class="btn-error" routerLink="/paths">Go back</button>
         }
 }
 

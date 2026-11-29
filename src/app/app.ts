@@ -4,9 +4,21 @@ import { PathService } from './Services/path-service';
 import { LoadingService } from './Services/loading-service';
 import { ErrorService } from './Services/error-service';
 import { SavedServices } from './Services/saved-services';
+import {MatToolbarModule} from '@angular/material/toolbar';
+import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [
+    MatToolbarModule, 
+    RouterOutlet, 
+    RouterLink, 
+    RouterLinkActive, 
+    MatCheckboxModule, 
+    MatIconModule,
+    MatTooltipModule
+  ],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html'

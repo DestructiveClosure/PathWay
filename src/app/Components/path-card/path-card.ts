@@ -11,9 +11,22 @@ import { DefaultTextPipe } from '../../Pipe/default-text-pipe';
 import { CopyText } from '../../Directives/copy-text';
 import { AppConfirm } from '../../Directives/app-confirm';
 import { HighlightTitle } from '../../Directives/highlight-title';
+import { MatChipsModule } from '@angular/material/chips';
+import { MatCardModule } from '@angular/material/card';
 
 @Component({
-  imports: [RouterLink, TitleCasePipe, DefaultTextPipe, SlicePipe, UpperCasePipe, TitlePipe, DescPipe, CopyText],
+  imports: [
+    RouterLink,
+    MatChipsModule, 
+    TitleCasePipe, 
+    DefaultTextPipe, 
+    SlicePipe, 
+    UpperCasePipe, 
+    TitlePipe, 
+    DescPipe, 
+    CopyText,
+    MatCardModule 
+  ],
   hostDirectives: [{
     directive: HighlightTitle
   }],

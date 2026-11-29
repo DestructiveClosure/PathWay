@@ -14,15 +14,16 @@
             @if(path().description){
                 
                     <dt appHighlight>{{ path().description  | defaultTxt: "No description available" | trunc: 150 }}</dt>
-                    @if (path().affiliation) {
-                        <dt id="clan-affiliation">Affiliation: {{ path().affiliation }}</dt>
-                    }
+                    <mat-chip-set aria-label="Character details">
+                         @if (path().affiliation) {
+                            <mat-chip>Affiliation: {{ path().affiliation }}</mat-chip>
+                        }
+                        <mat-chip>ID: {{path()._id | uppercase | slice:0:12}}</mat-chip>
+                    </mat-chip-set>
+                    
             }@else{
                 <dt>No description provided</dt>
             }
-            <div id="id-wrapper">
-                <span id="char-id">ID: {{path()._id | uppercase | slice:0:12}}</span>
-            </div>
         </dl>
     }
     <!-- <button
@@ -33,6 +34,7 @@
         <span id="star">{{isFavourite() ? '★' : '☆'}}</span>
     </button> -->
     <button
+    aria-label="Toggle Stat Visibility"
     id="hide-stats"
     (click)="hideStats($event)">
     {{expanded ? "Hide Stats" : "Reveal Stats"}}
@@ -45,6 +47,7 @@
     </button> -->
     
     <button
+        aria-label="View more"
         id="view-details"
         (click)="$event.stopPropagation()"
         [routerLink]="['/paths', path()._id]"
@@ -54,6 +57,7 @@
     <!-- FINISHED: PART 1 -->
     <!-- Copying path info and description with copyText directive -->
     <button
+        aria-label="Copy description"
         type="button"
         id="copy-path"
         (click)="$event.stopPropagation()"

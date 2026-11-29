@@ -34,7 +34,9 @@
     <!-- <label>Description</label>
     <textarea type="text" formControlName="description"></textarea> -->
     
-    <button matButton="filled" type="submit" [disabled]="pathForm.invalid">
+    <button
+    aria-label="Edit or save changes"
+    matButton="filled" type="submit" [disabled]="pathForm.invalid">
       {{ isEditMode() ? 'Save Changes' : 'Add Character' }}
     </button>
    

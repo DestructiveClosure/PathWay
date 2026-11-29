@@ -59,3 +59,11 @@ One thing that must never be stored in your localStorage in any private credenti
 ### Material HEX Colour Selection
 
 During my selection of what colour I would choose to pick for my application I thought about what was common for users and realized that orange would be the perfect primary colour. It is heavily used during the marketing and delivery of the animated television series. I'll be using it for my cards background colours but making sure it is accessible and the contrast is clear for accessibility purposes. 
+
+## 5 Angular Components
+
+1. <mat-toolbar> - App title header (app.html, app.ts)
+2. <mat-checkbox> - Lock - unlock toggle - (path-card.html, path-card.ts)
+3. <mat-icon> - lock / unlock icon - (app.html, app.ts)
+4. <mat-chip> badge for affiliation - (path-card.html, path-card.ts)
+5. <mat-Tooltip> hover hint for lock / unlock icon - (app.html, app.ts)

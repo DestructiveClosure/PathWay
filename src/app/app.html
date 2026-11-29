@@ -1,21 +1,44 @@
 <main class="container">
-        <h1>{{title()}}</h1>
+    <!-- PART 3: 1 Unique component - toolbar -->
+        <mat-toolbar-row>
+            <h1>{{title()}}</h1>
+        </mat-toolbar-row>
     <nav class="nav-bar">
         <!-- FINISHED: Going Further -->
         @if (errorServ.errorMessage(); as m) {
             <div class="error-banner">
                 <span>{{ m }}</span>
-                <button (click)="errorServ.clear()">Dismiss</button>
+                <button 
+                aria-label="Dismiss"
+                (click)="errorServ.clear()">Dismiss</button>
             </div>
         }
         @if (loading.isLoading()) {
-               <div class="dual-ring"></div>
+               <!-- 
+                // Old dual ring with CSS
+                <div class="dual-ring"></div>
+               -->
+                <div class="dual-ring"></div>
         }
-        <div class="
+        <!-- <div class="
         {{pathServ.guardEnabled() ? 'unlock' : 'lock'}}
         " (click)="toggleLock()">
             {{ pathServ.guardEnabled() ? '🔓' : '🔒' }}
-        </div>
+        </div> -->
+        <!-- 
+        Maknig the change to mat-checkbox means that we have to 
+        -->
+        
+        <mat-checkbox 
+            [matTooltip]="pathServ.guardEnabled() ? 'Lock editing' : 'Unlock editing'"
+            [checked]="pathServ.guardEnabled()" 
+            (change)="toggleLock()">
+            <button 
+            [class]="pathServ.guardEnabled() ? 'unlock' : 'lock'"
+            mat-icon-button type="button" (click)="toggleLock()" aria-label="Toggle lock">
+                <mat-icon>{{ pathServ.guardEnabled() ? 'lock_open' : 'lock' }}</mat-icon>
+            </button>
+        </mat-checkbox>
         <a routerLinkActive="active" routerLink="/paths" [routerLinkActiveOptions]="{ exact: true }">All Characters</a>
         <a routerLinkActive="active" routerLink="/add">Add Character</a>
         <a routerLinkActive="active" routerLink="/my-paths">My Characters</a>

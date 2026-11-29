@@ -21,6 +21,7 @@
     </button> -->
     <!-- FINISHED: Part 2 - DirectiveAssignment Step 3 - * Wiring up the button -->
     <button
+        aria-label="Remove character"
         type="button"
         id="remove-path"
         [appConfirm]="'Remove ' + p.name + '?'"
@@ -29,6 +30,7 @@
         Remove Character
     </button>
     <button
+        aria-label="Edit character"
         id="view-details"
         (click)="$event.stopPropagation()"
         [routerLink]="['/edit', p._id]"

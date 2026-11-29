@@ -5,7 +5,9 @@
        but the API could not return a path for that id. -->
   <p class="error">Could not load Character {{ id() }}.</p>
   <div id="actions">
-    <button type="button" (click)="path.reload()">Try again</button>
+    <button 
+    aria-label="Try again"
+    type="button" (click)="path.reload()">Try again</button>
     <a routerLink="/paths">Back to all characters</a>
   </div>
 } @else if (path.hasValue()) {
