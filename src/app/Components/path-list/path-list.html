@@ -37,7 +37,7 @@
     } @else if (apiPaths.error()) {
         <p>Error loading characters.</p>
     } @else {
-    @for (path of pathList(); track path._id; let idx = $index, even = $even) {
+    @for (path of pagePaths(); track path._id; let idx = $index, even = $even) {
         <app-path-card
         [index]="idx"
         [even]="even"
@@ -45,9 +45,19 @@
         [path]="path"
         (remove)="onPathRemove($event)"
         />
+        
     } @empty {
         <p>No Paths found.</p>
     }
+    <!-- FINISHED: Pagination Step 2 -->
+    <!-- (page) is an Angular event emitted by NG <mat-paginator> -->
+    <mat-paginator
+            [length]="apiPaths.value().meta.totalItems"
+            (page)="onPage($event)"
+            [pageIndex]="pageIndex()"
+            [pageSize]="pageSize()"
+            [pageSizeOptions]="[5, 10, 20]">
+    </mat-paginator>
     }
 </div>
 

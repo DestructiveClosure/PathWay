@@ -14,11 +14,22 @@ interface DragonBallCharacter {
 }
 
 // Interface for the response of the Characters
-interface CharacterResponse {
-    items: DragonBallCharacter[]
+// interface CharacterResponse {
+//     items: DragonBallCharacter[]
+// }
+
+export interface CharacterResponse {
+  items: DragonBallCharacter[];
+  meta: {
+    totalItems: number;
+    itemCount: number;
+    itemsPerPage: number;
+    totalPages: number;
+    currentPage: number;
+  };
 }
 // Helper function to convert DragonBallCharacter into an object matching Path model
-function toPath(character: DragonBallCharacter): Path {
+export function toPath(character: DragonBallCharacter): Path {
   return {
     _id: String(character.id),
     name: character.name,
@@ -60,11 +71,52 @@ export class PathApi {
         });
     }
 
+    // paths = httpResource<CharacterResponse>(
+    //     () => this.url,
+    //     { defaultValue: { items: [] } }
+    // );
+
+    // FINISHED: Pagination Step 1 correctly using httpResource with the extra meta key from the server
     paths = httpResource<CharacterResponse>(
         () => this.url,
-        { defaultValue: { items: [] } }
+        {
+            defaultValue: {
+            items: [],
+            meta: {
+                totalItems: 0,
+                itemCount: 0,
+                itemsPerPage: 10,
+                totalPages: 0,
+                currentPage: 1,
+            },
+            },
+        }
     );
 
+    pagedPaths(pageIndex: Signal<number>, pageSize: Signal<number>) {
+        return httpResource<CharacterResponse>(
+            () => ({
+                url: this.url,
+                params: {
+                    page: String(pageIndex() + 1),
+                    limit: String(pageSize()),
+                },
+            }),
+            {
+                defaultValue: {
+                    items: [],
+                    meta: {
+                    totalItems: 0,
+                    itemCount: 0,
+                    itemsPerPage: 10,
+                    totalPages: 0,
+                    currentPage: 1,
+                    },
+                },
+            }
+        );
+    }
+    
     
     
     // HTTPResource

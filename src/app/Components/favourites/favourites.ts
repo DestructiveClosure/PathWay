@@ -3,6 +3,7 @@ import { PathCard } from '../path-card/path-card';
 import { RouterLink } from '@angular/router';
 import { SavedServices } from '../../Services/saved-services';
 import { PathApi } from '../../Services/path-api';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [PathCard, RouterLink],
@@ -17,6 +18,8 @@ export class Favourites {
     protected paths = this.api.paths;
     protected savedIds = computed(() => this.savedServ.getSavedIds());
 
+    private snackBar = inject(MatSnackBar);
+
     // protected favouritePaths = computed(() => {
     //   const savedIds = new Set(this.savedIds());
 
@@ -29,5 +32,14 @@ export class Favourites {
    
     protected toggleFavourite(id: string): void {
       this.savedServ.toggle(id);
+
+      const message = this.savedServ.isSaved(id)
+        ? 'Saved!'
+        : 'Removed from saved';
+
+      this.snackBar.open(message, 'Close', {
+        duration: 3000,
+      });
+      
     }
 }

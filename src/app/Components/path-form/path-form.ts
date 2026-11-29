@@ -8,13 +8,15 @@ import { createDescriptionValidator } from '../../Services/createValidator';
 import { descriptionDiffersFromName } from '../../Services/descriptionValidator';
 import { PathApi } from '../../Services/path-api';
 import { MatButtonModule } from '@angular/material/button';
+import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 
 @Component({
   imports: [
     ReactiveFormsModule,
     MatFormFieldModule,
     MatInputModule,
-    MatButtonModule
+    MatButtonModule,
+    MatSnackBarModule
   ],
   selector: 'app-path-form',
   styleUrl: './path-form.scss',
@@ -25,6 +27,7 @@ export class PathForm {
   private pathServ = inject(PathService);
   private router = inject(Router);
   private api = inject(PathApi);
+  private snackBar = inject(MatSnackBar);
 
   
   
@@ -82,6 +85,8 @@ export class PathForm {
 
       const path = this.path.value();
 
+      
+
       if(path){
         // PatchValue() fills only the field it is given. The form has no id field,
         // so the id is ignfored here and added back on submit.
@@ -111,9 +116,14 @@ export class PathForm {
     }else{
       this.pathServ.addPath(formValue);
     }
+
+    // Message for snackbar
+
+    const message = id !== undefined ? 'Character updated' : 'Character added';
     
     this.pathForm.reset();
     this.router.navigate(['/my-paths'])
+    this.snackBar.open(message, 'Close', { duration: 3000 });
   }
 
 }

@@ -3,6 +3,7 @@ import { PathService } from '../../Services/path-service';
 import { Router, RouterLink } from '@angular/router';
 import { PathApi } from '../../Services/path-api';
 import { SavedServices } from '../../Services/saved-services';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [RouterLink],
@@ -24,6 +25,8 @@ export class PathDetail implements OnInit, OnDestroy {
   // protected path = computed(() => this.pathServ.getById(this.id()));
   path = this.api.byId(this.id);
   private opened = 0;
+
+  protected snackBar = inject(MatSnackBar);
 
 
 
@@ -61,13 +64,27 @@ export class PathDetail implements OnInit, OnDestroy {
 
 
   protected toggleSaved(): void {
-    this.savedServ.toggle(this.id());
+    const id = this.id();
+
+    this.savedServ.toggle(id);
+    // Making the save message dynamic with ternary operator
+    const message = this.savedServ.isSaved(id)
+      ? 'Saved!'
+      : 'Removed from saved';
+
+    this.snackBar.open(message, 'Close', {
+      duration: 3000,
+    });
+
+
     console.log('Saved IDs:', this.savedServ.getSavedIds());
     console.log('Current ID saved?', this.savedServ.isSaved(this.id()));
   }
 
   protected onDelete(id: string): void {
     this.pathServ.removePath(id);
+    
+
     this.router.navigate(['/paths']);
   }
 }

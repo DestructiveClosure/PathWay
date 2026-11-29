@@ -1,7 +1,6 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { Path } from '../Shared/Models/path';
 
-
 @Service()
 export class PathService {
     

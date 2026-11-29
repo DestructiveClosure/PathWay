@@ -7,7 +7,7 @@
     <dl>
         
         @if(p.description){
-                <dt>{{p.description}}</dt>
+                <dt>{{p.description | slice:0:200}}...</dt>
         }@else{
             <dt>No description provided</dt>
         }
@@ -19,13 +19,17 @@
     >
         Remove Character
     </button> -->
-    <!-- FINISHED: Part 2 - DirectiveAssignment Step 3 - * Wiring up the button -->
+    <!-- FINISHED: Part 2 - DirectiveAssignment Step 3 - * Wiring up the button 
+    [appConfirm]="'Remove ' + p.name + '?'" 
+    (confirmed)="pathServ.removePath(p._id)"
+    -->
     <button
+        appConfirm="Delete this brewery?"
         aria-label="Remove character"
         type="button"
         id="remove-path"
-        [appConfirm]="'Remove ' + p.name + '?'"
-        (confirmed)="pathServ.removePath(p._id)"
+        (confirmed)="removePath(p)"
+        
     >
         Remove Character
     </button>
