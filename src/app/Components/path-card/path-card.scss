@@ -5,11 +5,15 @@
     https://angular.dev/guide/components/styling
   */
 
+
+
 /*
 https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:host_function
 The :host() CSS pseudo-class function selects the shadow host of the shadow DOM containing the CSS it is used inside
 so you can select a custom element from inside its shadow DOM
 */
+@use 'sass:map';
+@use '../../../theme-colors' as theme;
 :host(.title-hovered) h3 {
   border-bottom: 3px solid #fed868;
   border-right: 3px solid #fed868;
@@ -36,12 +40,12 @@ so you can select a custom element from inside its shadow DOM
   border: 1px solid #d8e2c2;
   border-radius: 1rem;
   background: #fdfdf8;
+  background: map.get(theme.$primary-palette, 70);
   box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
-  color: #263238;
 
   h3 {
-    color: #05696d;
-    font-size: 1.2rem;
+    color: var(--mat-sys-secondary);
+    font-size: 2rem;
     font-weight: 700;
     line-height: 1.25;
     text-align: center;
@@ -56,9 +60,11 @@ so you can select a custom element from inside its shadow DOM
   dl {
     display: grid;
     gap: 0.625rem;
+    
     margin: 1rem 0 0;
     padding-top: 1rem;
     border-top: 1px solid #e7edd8;
+    color: var(--mat-sys-tertiary);
   }
 
   .location-container {
@@ -70,13 +76,13 @@ so you can select a custom element from inside its shadow DOM
     dt {
       padding: 10px;
       border-radius: 0.5rem;
+      
       background-color: #05696d;
-      color: #fdfdf8;
+      color: var(--mat-sys-tertiary);
     }
   }
 
   dt {
-    color: #5f6b5a;
     font-size: 0.8125rem;
     font-weight: 500;
   }

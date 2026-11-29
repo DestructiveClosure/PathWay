@@ -56,3 +56,6 @@ The ngOnDestroy ran only when I navigated from the page. It tells me that the ro
 
 One thing that must never be stored in your localStorage in any private credentials, secret API keys or private API keys. A main reason a user of my application would use this service is to keep track of quick details about their favourite star wars characters between visits. Storing only the IDs keeps the saved data simple and easy to retrieve which characters that have been favourited or saved.
 
+### Material HEX Colour Selection
+
+During my selection of what colour I would choose to pick for my application I thought about what was common for users and realized that orange would be the perfect primary colour. It is heavily used during the marketing and delivery of the animated television series. I'll be using it for my cards background colours but making sure it is accessible and the contrast is clear for accessibility purposes. 
