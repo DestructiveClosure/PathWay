@@ -2,12 +2,20 @@ import { afterNextRender, Component, computed, effect, ElementRef, inject, input
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PathService } from '../../Services/path-service';
 import { Router } from '@angular/router';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
 import { createDescriptionValidator } from '../../Services/createValidator';
 import { descriptionDiffersFromName } from '../../Services/descriptionValidator';
 import { PathApi } from '../../Services/path-api';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [
+    ReactiveFormsModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatButtonModule
+  ],
   selector: 'app-path-form',
   styleUrl: './path-form.scss',
   templateUrl: './path-form.html',
