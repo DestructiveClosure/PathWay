@@ -67,3 +67,18 @@ During my selection of what colour I would choose to pick for my application I t
 3. <mat-icon> - lock / unlock icon - (app.html, app.ts)
 4. <mat-chip> badge for affiliation - (path-card.html, path-card.ts)
 5. <mat-Tooltip> hover hint for lock / unlock icon - (app.html, app.ts)
+
+## Pagination
+
+The character list uses server-side pagination. The API that I've chosen accepts both a *page* and *limit* parameter, including the total characters in the data set. The app requests only the current page which shold avoid downloading the whole collection of objects.
+
+
+## Going Further
+
+### Desktop version
+![Desktop](image-1.png)
+
+### Mobile Version
+
+![Mobile](image-2.png)
+

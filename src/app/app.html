@@ -1,48 +1,119 @@
-<main class="container">
-    <!-- PART 3: 1 Unique component - toolbar -->
-        <mat-toolbar-row>
-            <h1>{{title()}}</h1>
-        </mat-toolbar-row>
-    <nav class="nav-bar">
-        <!-- FINISHED: Going Further -->
-        @if (errorServ.errorMessage(); as m) {
-            <div class="error-banner">
-                <span>{{ m }}</span>
-                <button 
-                aria-label="Dismiss"
-                (click)="errorServ.clear()">Dismiss</button>
-            </div>
-        }
-        @if (loading.isLoading()) {
-               <!-- 
-                // Old dual ring with CSS
-                <div class="dual-ring"></div>
-               -->
-                <div class="dual-ring"></div>
-        }
-        <!-- <div class="
-        {{pathServ.guardEnabled() ? 'unlock' : 'lock'}}
-        " (click)="toggleLock()">
-            {{ pathServ.guardEnabled() ? '🔓' : '🔒' }}
-        </div> -->
-        <!-- 
-        Maknig the change to mat-checkbox means that we have to 
-        -->
+<mat-sidenav-container>
+
+    <!-- 
+
+        Adding side-nav 
+        mode="over" - makes the drawer slide over the application content
+    -->
+
+    <mat-sidenav
+        #sidenav
         
-        <mat-checkbox 
-            [matTooltip]="pathServ.guardEnabled() ? 'Lock editing' : 'Unlock editing'"
-            [checked]="pathServ.guardEnabled()" 
-            (change)="toggleLock()">
-            <button 
-            [class]="pathServ.guardEnabled() ? 'unlock' : 'lock'"
-            mat-icon-button type="button" (click)="toggleLock()" aria-label="Toggle lock">
-                <mat-icon>{{ pathServ.guardEnabled() ? 'lock_open' : 'lock' }}</mat-icon>
-            </button>
-        </mat-checkbox>
-        <a routerLinkActive="active" routerLink="/paths" [routerLinkActiveOptions]="{ exact: true }">All Characters</a>
-        <a routerLinkActive="active" routerLink="/add">Add Character</a>
-        <a routerLinkActive="active" routerLink="/my-paths">My Characters</a>
-        <a routerLinkActive="active" routerLink="/favourites">Favourites ( {{favouriteLength()}} )</a>
-    </nav>
-    <router-outlet/>
-</main>
+        mode="over"
+        position="start">
+
+        <!-- To add router links -->
+        <mat-nav-list>
+            <!-- TODO: Create click event to close sidenav drawer -->
+            <a mat-list-item
+            (click)="sidenav.close()"
+            routerLink="/paths">
+                All Characters
+            </a>
+
+            <a mat-list-item 
+            (click)="sidenav.close()"
+            routerLink="/add">
+                Add Character
+            </a>
+
+            <a mat-list-item 
+            (click)="sidenav.close()"
+            routerLink="/my-paths">
+                My Characters
+            </a>
+
+            <a mat-list-item 
+            (click)="sidenav.close()"
+            routerLink="/favourites">
+                Favourites ({{ favouriteLength() }})
+            </a>
+
+
+        </mat-nav-list>
+
+    </mat-sidenav>
+
+    <mat-sidenav-content>
+
+        <main class="container">
+            <!-- PART 3: 1 Unique component - toolbar -->
+             <!-- Adding conditional class to check isHandset signal -->
+                <mat-toolbar [class.mobile-toolbar]="isHandset()">
+                    <!-- Dynamically changing title with isHandset signal -->
+                    <h1 [style.font-size]="isHandset() ? '1.5rem' : '3rem'">{{title()}}</h1>
+
+                    <!-- Responsive Nav: Showing burger menu on mobile devices -->
+                    @if(isHandset()){
+                        <button>
+                            <!-- TODO: Add open method for sidenav -->
+                            <mat-icon
+                            mat-icon-button
+                            aria-label="Open nav menu"
+                            (click)="sidenav.open()"
+                            >
+                            <!-- using existing template  #sidenav reference -->
+                         {{ sidenav.opened ? 'close' : 'menu' }}
+                        </mat-icon>
+                        </button>
+                    }
+                </mat-toolbar>
+
+                @if (!isHandset()) {
+                    <nav class="nav-bar">
+                        <!-- FINISHED: Going Further -->
+                        @if (errorServ.errorMessage(); as m) {
+                            <div class="error-banner">
+                                <span>{{ m }}</span>
+                                <button 
+                                aria-label="Dismiss"
+                                (click)="errorServ.clear()">Dismiss</button>
+                            </div>
+                        }
+                        @if (loading.isLoading()) {
+                            <!-- 
+                                // Old dual ring with CSS
+                                <div class="dual-ring"></div>
+                            -->
+                                <div class="dual-ring"></div>
+                        }
+                        <!-- <div class="
+                        {{pathServ.guardEnabled() ? 'unlock' : 'lock'}}
+                        " (click)="toggleLock()">
+                            {{ pathServ.guardEnabled() ? '🔓' : '🔒' }}
+                        </div> -->
+                        <!-- 
+                        FINISHED: Adding the change to mat-checkbox and to ToolTip
+                        -->
+                        
+                        <mat-checkbox 
+                            [matTooltip]="pathServ.guardEnabled() ? 'Lock editing' : 'Unlock editing'"
+                            [checked]="pathServ.guardEnabled()" 
+                            (change)="toggleLock()">
+                            <button 
+                            [class]="pathServ.guardEnabled() ? 'unlock' : 'lock'"
+                            mat-icon-button type="button" (click)="toggleLock()" aria-label="Toggle lock">
+                                <mat-icon>{{ pathServ.guardEnabled() ? 'lock_open' : 'lock' }}</mat-icon>
+                            </button>
+                        </mat-checkbox>
+                        <a routerLinkActive="active" routerLink="/paths" [routerLinkActiveOptions]="{ exact: true }">All Characters</a>
+                        <a routerLinkActive="active" routerLink="/add">Add Character</a>
+                        <a routerLinkActive="active" routerLink="/my-paths">My Characters</a>
+                        <a routerLinkActive="active" routerLink="/favourites">Favourites ( {{favouriteLength()}} )</a>
+                    </nav>
+                }
+            <router-outlet/>
+        </main>
+
+    </mat-sidenav-content>
+</mat-sidenav-container>

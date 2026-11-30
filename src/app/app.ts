@@ -9,6 +9,16 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
+// Adding imports for BreakpointObserver
+
+import { BreakpointObserver, Breakpoints } from '@angular/cdk/layout';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
+import {MatSidenavModule} from "@angular/material/sidenav";
+import { MatListModule } from '@angular/material/list';
+import { MatButtonModule } from '@angular/material/button'
+import { MatSnackBar } from '@angular/material/snack-bar';
+
 @Component({
   imports: [
     MatToolbarModule, 
@@ -17,7 +27,10 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     RouterLinkActive, 
     MatCheckboxModule, 
     MatIconModule,
-    MatTooltipModule
+    MatTooltipModule,
+    MatSidenavModule,
+    MatListModule,
+    MatButtonModule
   ],
   selector: 'app-root',
   styleUrl: './app.scss',
@@ -30,13 +43,41 @@ export class App {
   protected errorServ = inject(ErrorService);
   protected savedServ = inject(SavedServices);
   protected guard = this.pathServ.guardEnabled;
+  private snackBar = inject(MatSnackBar);
+
+  // Injecting breakpointObserver
+  private breakpointObserver = inject(BreakpointObserver);
 
   toggleLock(){
     this.pathServ.toggleGuard();
+    const message = this.pathServ.guardEnabled()
+      ? 'Editing unlocked!'
+      : 'Editing locked!';
+
+    this.snackBar.open(message, 'Close', {
+      duration: 3000
+    });
   }
   protected favouriteLength = computed(
     () => this.savedServ.getSavedIds().length
   );
+  /*
+  Breakpoint Observer
+  observe() - watches whether the screen matches
+  .pipe(map) extracts the matched props
+  result.matches gives us a boolean result
+
+  https://next.angular.dev/api/core/rxjs-interop/toSignal
+
+  toSignal converts the observable with two arguments, the source and any options such as initialValue or requireSync
+  */
+
+  protected isHandset = toSignal(
+    this.breakpointObserver.observe(Breakpoints.Handset).pipe(map(result => result.matches)),
+    {
+      initialValue: false
+    }
+  )
 
   // favouriteLength = this.pathServ.favouriteCount;
 

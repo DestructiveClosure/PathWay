@@ -52,6 +52,7 @@
     <!-- FINISHED: Pagination Step 2 -->
     <!-- (page) is an Angular event emitted by NG <mat-paginator> -->
     <mat-paginator
+            aria-label="DBZ character list paginator"
             [length]="apiPaths.value().meta.totalItems"
             (page)="onPage($event)"
             [pageIndex]="pageIndex()"
