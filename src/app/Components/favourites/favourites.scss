@@ -12,21 +12,21 @@
   width: 100%;
   margin-top: 1rem;
   padding: 0.625rem 0.875rem;
-  border: 1px solid #587a2b;
+  border: 1px solid var(--mat-sys-secondary);
   border-radius: 0.5rem;
   background: #587a2b;
   color: #fff;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition:
-    background-color 180ms ease,
+  transition: 
+    background-color 180ms ease, 
     border-color 180ms ease,
     transform 180ms ease;
 
   &:hover {
-    border-color: #3f5a1c;
-    background: #3f5a1c;
+    border-color: var(--mat-sys-secondary);
+    background: var(--mat-sys-secondary);
   }
 
   &:active {
