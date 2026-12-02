@@ -1,14 +1,4 @@
-.error {
-  background-color: #b42318;
-  color: #fff;
-  padding: 1rem;
-  font-size: 2.5rem;
-  text-transform: uppercase;
-  font-weight: bolder;
-}
-
-.fav-btn,
-.btn-error{
+.fav-btn{
   width: 100%;
   margin-top: 1rem;
   padding: 0.625rem 0.875rem;
@@ -34,12 +24,6 @@
   }
 }
 
-.btn-error{
-  border: 1px solid #05696d !important;
-  border-radius: 0.5rem;
-  background: #06868b !important;
-  transition: 0.3s ease-in background-color;
-}
 .fav-btn.saved {
   border-color: #d6b84c;
   background: #ffe082;
@@ -54,10 +38,10 @@
 .btn-error {
   width: 100%;
   padding: 0.625rem 0.875rem;
-  border: 1px solid #587a2b;
+  color: white;
+  border: 1px solid #ff8c53;
   border-radius: 0.5rem;
-  background: #587a2b;
-  color: #fff;
+  background: #ff8c53;
   font: inherit;
   font-weight: 600;
   cursor: pointer;
@@ -67,8 +51,8 @@
     transform 180ms ease;
 
   &:hover {
-    border-color: #3f5a1c;
-    background: #3f5a1c;
+    border-color: #ff8c53;
+    background: #ff8c53;
     transform: translateY(-1px);
   }
 

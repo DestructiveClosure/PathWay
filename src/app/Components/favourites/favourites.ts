@@ -4,9 +4,10 @@ import { RouterLink } from '@angular/router';
 import { SavedServices } from '../../Services/saved-services';
 import { PathApi } from '../../Services/path-api';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatButtonModule } from '@angular/material/button';
 
 @Component({
-  imports: [PathCard, RouterLink],
+  imports: [PathCard, RouterLink,MatButtonModule],
   selector: 'app-favourites',
   styleUrl: './favourites.scss',
   templateUrl: './favourites.html',
