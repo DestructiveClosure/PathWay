@@ -1,12 +1,14 @@
 import { computed, inject, Service, signal } from '@angular/core';
 import { Path } from '../Shared/Models/path';
+import { GuardPref } from './guard-pref';
 
 
 @Service()
 export class PathService {
-    
-
-    public guardEnabled = signal<boolean>(true);
+    // Step 3: Adding preference into LocalStorage
+    protected guardPreference = inject(GuardPref);
+    // public guardEnabled = signal<boolean>(true);
+    readonly guardEnabled = this.guardPreference.guardEnabled;
 
     public paths = signal<Path[]>([
         {
@@ -96,7 +98,8 @@ export class PathService {
     }
 
     toggleGuard(): void{
-       this.guardEnabled.update(enabled => !enabled);
+    //    this.guardEnabled.update(enabled => !enabled);
+       this.guardPreference.toggle();
     }
 
     // Copies list of fetched data
@@ -104,4 +107,6 @@ export class PathService {
     setCharacters(paths: Path[]): void{
         this.paths.set(paths);
     }
+
+    
 }

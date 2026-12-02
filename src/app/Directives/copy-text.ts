@@ -7,8 +7,9 @@ import { Directive, input, output } from '@angular/core';
   },
 })
 export class CopyText {
+  // DirectiveAssignment FINISHED: Part 1
   appCopyText = input.required<string>();
-  
+  // Capturing clickEvent from any component that uses it
   appCopyTextCopied = output<void>();
 
   async copyText(): Promise<void> {
