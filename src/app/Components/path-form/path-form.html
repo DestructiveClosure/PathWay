@@ -6,10 +6,15 @@
         <input matInput #firstField type="text" formControlName="name">
         <!-- touched waits until the user leaves the field, so the message does not appear while they are still typing. -->
 
-        @if (pathForm.controls.name.touched && pathForm.controls.name.invalid) {
-            <mat-error>Must be at least 2 characters.</mat-error>
-            <!-- <p class="error">Must be at least 2 characters.</p> -->
+        @if (pathForm.controls.name.hasError('required')) {
+            <mat-error>A name is required</mat-error>
+        } @else if (pathForm.controls.name.hasError('minlength')) {
+            <mat-error>At least 2 characters</mat-error>
         }
+        <!-- @if (pathForm.controls.name.touched && pathForm.controls.name.invalid) {
+            <mat-error>Must be at least 2 characters.</mat-error>
+            
+        } -->
     </mat-form-field>
 
     <!-- <label>Name</label>
@@ -18,16 +23,23 @@
         <mat-label>Description</mat-label>
         <mat-hint>As it appears on the label</mat-hint>
         <textarea matInput rows="8" formControlName="description"></textarea>
-        <!-- <input matInput #firstField type="text" formControlName="name"> -->
-        <!-- Using hasError to use descriptionRequired argument to check if validation is working -->
-        @if(pathForm.controls.description.hasError('descriptionRequired')){
+         @if (pathForm.controls.description.hasError('required')) {
+            <mat-error>A name is required</mat-error>
+        } @else if (pathForm.controls.description.hasError('minlength')) {
+            <mat-error>At least 2 characters</mat-error>
+        }@else{
             <mat-error>Description can't start with `description`</mat-error>
-            <!-- <p class="error">Description can't start with `description`</p> -->
+        }
+        
+        <!-- Using hasError to use descriptionRequired argument to check if validation is working -->
+        <!-- @if(pathForm.controls.description.hasError('descriptionRequired')){
+            <mat-error>Description can't start with `description`</mat-error>
+            
         }
         @if (pathForm.hasError('descriptionMatches')) {
             <mat-error>Description shouldn't match name.</mat-error>
-            <!-- <p class="error">Description shouldn't match name.</p> -->
-        }
+            
+        } -->
     </mat-form-field>
     
 
