@@ -24,7 +24,6 @@ export class MyPaths implements OnInit {
   //  FINISHED: Part 2 - Step 2 - * Emitting the output
 
   removePath(path: Path): void {
-
     this.pathServ.removePath(path._id);
     this.snackBar.open('Removed character', 'Close', {
       duration: 3000,
