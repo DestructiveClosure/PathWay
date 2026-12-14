@@ -35,7 +35,7 @@
     @if (apiPaths.isLoading()) {
         <p>Loading Paths...</p>
     } @else if (apiPaths.error()) {
-        <p>Error loading characters.</p>
+        <p>Error loading characters.</p>2
     } @else {
     @for (path of pagePaths(); track path._id; let idx = $index, even = $even) {
         <app-path-card

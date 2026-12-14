@@ -15,8 +15,12 @@
                 
                     <dt appHighlight>{{ path().description  | defaultTxt: "No description available" | trunc: 150 }}</dt>
                     <mat-chip-set aria-label="Character details">
-                         @if (path().affiliation) {
-                            <mat-chip>Affiliation: {{ path().affiliation }}</mat-chip>
+                        @defer(on hover){
+                            @if (path().affiliation) {
+                                <mat-chip>Affiliation: {{ path().affiliation }}</mat-chip>
+                            }
+                        }@placeholder {
+                            <mat-chip>Affiliation? Hover</mat-chip>
                         }
                         <mat-chip>ID: {{path()._id | uppercase | slice:0:12}}</mat-chip>
                     </mat-chip-set>

@@ -28,6 +28,7 @@ export interface CharacterResponse {
     currentPage: number;
   };
 }
+
 // Helper function to convert DragonBallCharacter into an object matching Path model
 export function toPath(character: DragonBallCharacter): Path {
   return {
@@ -82,13 +83,13 @@ export class PathApi {
         {
             defaultValue: {
             items: [],
-            meta: {
-                totalItems: 0,
-                itemCount: 0,
-                itemsPerPage: 10,
-                totalPages: 0,
-                currentPage: 1,
-            },
+                meta: {
+                    totalItems: 0,
+                    itemCount: 0,
+                    itemsPerPage: 10,
+                    totalPages: 0,
+                    currentPage: 1,
+                },
             },
         }
     );
