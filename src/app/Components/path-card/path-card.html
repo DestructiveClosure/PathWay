@@ -22,7 +22,13 @@
                         }@placeholder {
                             <mat-chip>Affiliation? Hover</mat-chip>
                         }
-                        <mat-chip>ID: {{path()._id | uppercase | slice:0:12}}</mat-chip>
+                        @defer(on interaction){
+                            @if (path().affiliation) {
+                                <mat-chip>ID: {{path()._id | uppercase | slice:0:12}}</mat-chip>
+                            }
+                        }@placeholder {
+                            <mat-chip>ID? Click</mat-chip>
+                        }
                     </mat-chip-set>
                     
             }@else{
